@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>وسيط الخدمات</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#172033;--muted:#667085;--primary:#1f4fd8;--primary-dark:#173da8;--line:#e6e8ef;--success:#0f8a5f;--warning:#b7791f;--danger:#c2410c;--whatsapp:#1da851;--shadow:0 18px 45px rgba(16,24,40,.08)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--text)}
+.topbar{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:14px 5%}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--primary),#7c3aed);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:800}
+.brand h1{margin:0;font-size:18px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}
+.hero{padding:34px 5%;background:linear-gradient(180deg,#fff,var(--bg))}
+.hero h2{font-size:24px;margin:0 0 10px;line-height:1.4}.hero p{color:var(--muted);line-height:1.8;margin:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 5% 10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat.big{grid-column:1/-1;background:linear-gradient(135deg,var(--primary),#7c3aed);border:0}
+.stat strong{display:block;font-size:22px;color:var(--primary)}.stat.big strong{color:#fff;font-size:26px}
+.stat span{color:var(--muted);font-weight:700;font-size:13px}.stat.big span{color:rgba(255,255,255,.85)}
+.section{padding:24px 5%}.section h3{margin:0 0 14px;font-size:20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.service .ic{font-size:28px}.service h4{margin:8px 0 4px}.service p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.service .pr{margin-top:8px;font-weight:800;color:var(--primary)}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+label{display:block;font-weight:800;margin-bottom:12px;font-size:14px}
+input,select,textarea{width:100%;margin-top:6px;border:1px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;font-size:15px}
+.row{display:flex;gap:10px}.row>label{flex:1}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-family:inherit;font-weight:800;cursor:pointer}
+.btn.primary{background:var(--primary);color:#fff;width:100%}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.qrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.qrow.total{border:0;font-size:18px;color:var(--primary);font-weight:800}
+.filters{display:grid;gap:10px;margin-bottom:14px}
+.order{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.order .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.order h4{margin:0;font-size:16px}.order .meta{color:var(--muted);font-size:12px;margin-top:2px}
+.order .line{display:flex;gap:8px;margin-top:8px;font-size:14px}.order .line span{color:var(--muted);min-width:60px}
+.price{font-weight:800;color:var(--primary);font-size:17px;margin-top:10px}
+.status{border-radius:999px;padding:8px 10px;font-size:13px;font-weight:800;border:1px solid var(--line)}
+.acts{display:flex;gap:8px;margin-top:12px}
+.sbtn{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.sbtn.wa{background:var(--whatsapp);color:#fff;border-color:var(--whatsapp)}.sbtn.del{color:var(--danger)}
+.empty{text-align:center;color:var(--muted);padding:30px;line-height:1.7}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;opacity:0;transition:.25s;z-index:50}
+.toast.show{opacity:1}.toast.err{background:var(--danger)}
+footer{padding:24px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header class="topbar">
+<div class="logo">و</div>
+<div class="brand"><h1>وسيط الخدمات</h1><p>احجز أفضل مزوّد خدمة خلال دقائق</p></div>
+</header>
+<section class="hero">
+<h2>اطلب تنظيف، صيانة مكيفات، مكافحة حشرات أو نقل عفش</h2>
+<p>النظام يستقبل الطلب، يحسب السعر، ويساعدك تتابع حالته حتى الإغلاق.</p>
+</section>
+<div class="stats">
+<div class="stat big"><strong id="commTotal">0 ريال</strong><span>أرباحك (مجموع العمولات)</span></div>
+<div class="stat"><strong id="totalOrders">0</strong><span>إجمالي الطلبات</span></div>
+<div class="stat"><strong id="openOrders">0</strong><span>قيد التنفيذ</span></div>
+<div class="stat"><strong id="doneOrders">0</strong><span>مكتمل</span></div>
+<div class="stat"><strong id="revTotal">0 ريال</strong><span>إجمالي المبيعات</span></div>
+</div>
+<section class="section">
+<h3>الخدمات</h3>
+<div class="cards" id="servicesList"></div>
+</section>
+<section class="section">
+<h3>طلب خدمة جديد</h3>
+<form id="orderForm">
+<label>اسم العميل<input id="cName" placeholder="أحمد محمد" required></label>
+<label>رقم الجوال<input id="cPhone" type="tel" placeholder="05xxxxxxxx" required></label>
+<div class="row">
+<label>الخدمة<select id="sType"></select></label>
+<label>الكمية<input id="qty" type="number" min="1" value="1"></label>
+</div>
+<label>الموقع<input id="loc" placeholder="الرياض - النرجس" required></label>
+<label>تفاصيل<textarea id="details" rows="3" placeholder="شقة 4 غرف، اليوم مساءً"></textarea></label>
+<label>الأولوية<select id="priority"><option value="عادي">عادي</option><option value="عاجل">عاجل (+50)</option><option value="طارئ">طارئ (+100)</option></select></label>
+<div class="quote">
+<div class="qrow"><span>سعر المورد</span><strong id="qSup">0 ريال</strong></div>
+<div class="qrow"><span>عمولتك</span><strong id="qCom">0 ريال</strong></div>
+<div class="qrow total"><span>السعر للعميل</span><strong id="qCust">0 ريال</strong></div>
+</div>
+<br><button class="btn primary" type="submit">حفظ الطلب</button>
+</form>
+</section>
+<section class="section">
+<h3>لوحة الإدارة</h3>
+<div class="filters">
+<input id="search" placeholder="بحث بالاسم أو الجوال أو الموقع...">
+<select id="statusFilter"><option value="all">كل الحالات</option><option>جديد</option><option>قيد التواصل</option><option>تم تحويله للمورد</option><option>مكتمل</option><option>ملغي</option></select>
+</div>
+<div id="ordersList"></div>
+</section>
+<footer>© منصة وسيط الخدمات</footer>
+<div id="toast" class="toast"></div>
+<script>
+var SERVICES=[
+{id:"cleaning",name:"تنظيف شقق",icon:"🧹",desc:"تنظيف شامل للشقق والمنازل.",sup:250,com:50},
+{id:"ac",name:"صيانة مكيفات",icon:"❄️",desc:"فحص وتنظيف وتعبئة فريون وإصلاح أعطال.",sup:180,com:40},
+{id:"pest",name:"مكافحة حشرات",icon:"🛡️",desc:"رش ومكافحة للصراصير والنمل والبق.",sup:220,com:50},
+{id:"moving",name:"نقل عفش",icon:"🚚",desc:"نقل وتركيب وفك أثاث.",sup:500,com:100}];
+var EXTRA={"عادي":0,"عاجل":50,"طارئ":100};
+var STATUSES=["جديد","قيد التواصل","تم تحويله للمورد","مكتمل","ملغي"];
+var KEY="broker_orders_v1";
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function get(){try{var d=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(d)?d:[]}catch(e){return[]}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){toast("تعذّر الحفظ",1)}}
+function fmt(n){return Number(n).toLocaleString("ar")+" ريال"}
+function waNum(p){var d=String(p||"").replace(/\D/g,"");if(d.indexOf("00")===0)d=d.slice(2);if(d.indexOf("966")===0)return d;if(d.indexOf("05")===0)return "966"+d.slice(1);if(d[0]==="5"&&d.length===9)return "966"+d;return d}
+function validPhone(p){var d=String(p||"").replace(/\D/g,"");return /^(?:9665\d{8}|05\d{8}|5\d{8})$/.test(d)}
+var t;function toast(m,e){var el=$("toast");el.textContent=m;el.className="toast show"+(e?" err":"");clearTimeout(t);t=setTimeout(function(){el.className="toast"},2600)}
+function svc(){return SERVICES.filter(function(s){return s.id===$("sType").value})[0]||SERVICES[0]}
+function q(){var s=svc(),Q=Math.max(1,parseInt($("qty").value)||1),x=EXTRA[$("priority").value]||0;var sup=(s.sup+x)*Q,com=s.com*Q;return{sup:sup,com:com,cust:sup+com}}
+function renderServices(){
+$("servicesList").innerHTML=SERVICES.map(function(s){return '<div class="service"><div class="ic">'+s.icon+'</div><h4>'+esc(s.name)+'</h4><p>'+esc(s.desc)+'</p><div class="pr">من '+fmt(s.sup+s.com)+'</div></div>'}).join("");
+$("sType").innerHTML=SERVICES.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>'}).join("")}
+function updateQuote(){var Q=q();$("qSup").textContent=fmt(Q.sup);$("qCom").textContent=fmt(Q.com);$("qCust").textContent=fmt(Q.cust)}
+function statusColor(s){if(s==="مكتمل")return["#e8fff5","#0f8a5f"];if(s==="ملغي")return["#fff1eb","#c2410c"];if(s==="تم تحويله للمورد")return["#fff7e6","#b7791f"];return["#eef3ff","#1f4fd8"]}
+function renderOrders(){
+var o=get(),s=$("search").value.toLowerCase(),f=$("statusFilter").value;
+var fl=o.filter(function(x){var t=(x.cName+" "+x.cPhone+" "+x.loc+" "+x.sName).toLowerCase();return t.indexOf(s)>=0&&(f==="all"||x.status===f)});
+if(!fl.length){$("ordersList").innerHTML='<div class="empty">'+(o.length?"لا توجد طلبات مطابقة":"لا توجد طلبات بعد — أضف طلبك الأول")+'</div>';return}
+$("ordersList").innerHTML=fl.map(function(x){var c=statusColor(x.status);var opt=STATUSES.map(function(st){return '<option'+(st===x.status?" selected":"")+'>'+st+'</option>'}).join("");
+return '<div class="order"><div class="head"><div><h4>'+esc(x.sName)+(x.qty>1?" ×"+x.qty:"")+'</h4><div class="meta">'+esc(x.cName)+' · '+esc(x.cPhone)+'</div></div><select class="status" style="background:'+c[0]+';color:'+c[1]+'" onchange="setStatus(\''+x.id+'\',this.value)">'+opt+'</select></div>'+
+'<div class="line"><span>الموقع</span>'+esc(x.loc)+'</div>'+(x.details?'<div class="line"><span>تفاصيل</span>'+esc(x.details)+'</div>':"")+'<div class="line"><span>التاريخ</span>'+esc(x.date)+'</div>'+
+'<div class="price">'+fmt(x.cust)+' <small style="color:#667085;font-weight:400">(عمولة '+fmt(x.com)+')</small></div>'+
+'<div class="acts"><button class="sbtn wa" onclick="wa(\''+x.id+'\')">واتساب</button><button class="sbtn del" onclick="del(\''+x.id+'\')">حذف</button></div></div>'}).join("")}
+function stats(){var o=get();$("totalOrders").textContent=o.length;$("openOrders").textContent=o.filter(function(x){return x.status!=="مكتمل"&&x.status!=="ملغي"}).length;$("doneOrders").textContent=o.filter(function(x){return x.status==="مكتمل"}).length;var b=o.filter(function(x){return x.status!=="ملغي"});$("commTotal").textContent=fmt(b.reduce(function(a,x){return a+x.com},0));$("revTotal").textContent=fmt(b.reduce(function(a,x){return a+x.cust},0))}
+function setStatus(id,st){var o=get().map(function(x){if(x.id===id)x.status=st;return x});save(o);renderOrders();stats()}
+function del(id){if(!confirm("حذف الطلب؟"))return;save(get().filter(function(x){return x.id!==id}));renderOrders();stats();toast("تم الحذف")}
+function wa(id){var x=get().filter(function(o){return o.id===id})[0];if(!x)return;var m=["مرحبًا "+x.cName+"،","بخصوص طلب: "+x.sName+(x.qty>1?" (عدد "+x.qty+")":""),"الموقع: "+x.loc,x.details?"التفاصيل: "+x.details:"","السعر التقريبي: "+fmt(x.cust),"الأولوية: "+x.priority,"","شكرًا لاختياركم وسيط الخدمات."].filter(Boolean);window.open("https://wa.me/"+waNum(x.cPhone)+"?text="+encodeURIComponent(m.join("\n")),"_blank")}
+$("orderForm").addEventListener("submit",function(e){e.preventDefault();var name=$("cName").value.trim(),phone=$("cPhone").value.trim(),loc=$("loc").value.trim();if(!name||!phone||!
